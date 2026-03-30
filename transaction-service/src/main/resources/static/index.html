@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiskPulse Control Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero__copy">
+                <p class="eyebrow">Risk Intelligence Workspace</p>
+                <h1>RiskPulse</h1>
+                <p class="hero__text">
+                    Monitor fraud signals, submit transactions, and coordinate alerts from one focused control center.
+                </p>
+                <div class="hero__actions">
+                    <button class="button button--primary" data-scroll-target="#workspace">Open Workspace</button>
+                    <button class="button button--ghost" id="refreshAnalytics">Refresh Analytics</button>
+                </div>
+            </div>
+            <aside class="hero__status panel">
+                <div class="panel__header">
+                    <p class="panel__eyebrow">Live Services</p>
+                    <span class="status-dot" id="serviceHealthDot"></span>
+                </div>
+                <div class="service-list" id="serviceList"></div>
+            </aside>
+        </header>
+
+        <main id="workspace" class="workspace">
+            <section class="panel panel--analytics">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-heading__eyebrow">Overview</p>
+                        <h2>Analytics Snapshot</h2>
+                    </div>
+                    <p class="section-heading__meta">Backed by analytics-service on port 8084</p>
+                </div>
+
+                <div class="stats-grid" id="statsGrid">
+                    <article class="stat-card">
+                        <span class="stat-card__label">Total Transactions</span>
+                        <strong class="stat-card__value" id="totalTransactions">--</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-card__label">Total Amount</span>
+                        <strong class="stat-card__value" id="totalAmount">--</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-card__label">Success Count</span>
+                        <strong class="stat-card__value" id="successCount">--</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-card__label">Failed Count</span>
+                        <strong class="stat-card__value" id="failedCount">--</strong>
+                    </article>
+                    <article class="stat-card stat-card--accent">
+                        <span class="stat-card__label">Flagged Count</span>
+                        <strong class="stat-card__value" id="flaggedCount">--</strong>
+                    </article>
+                    <article class="stat-card stat-card--accent">
+                        <span class="stat-card__label">Fraud Rate</span>
+                        <strong class="stat-card__value" id="fraudRate">--</strong>
+                    </article>
+                </div>
+
+                <div class="chart-panel">
+                    <div class="chart-panel__header">
+                        <div>
+                            <p class="section-heading__eyebrow">Trend</p>
+                            <h3>Daily Transaction Activity</h3>
+                        </div>
+                        <span id="dailySummary">Waiting for analytics data</span>
+                    </div>
+                    <div class="bar-chart" id="dailyChart"></div>
+                </div>
+            </section>
+
+            <section class="grid-two">
+                <article class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-heading__eyebrow">Transaction Service</p>
+                            <h2>Create Transaction</h2>
+                        </div>
+                    </div>
+
+                    <form id="transactionForm" class="form-grid">
+                        <label>
+                            <span>Transaction Reference</span>
+                            <input type="text" name="transactionRef" placeholder="TXN-RP-1001" required>
+                        </label>
+                        <label>
+                            <span>User ID</span>
+                            <input type="number" name="userId" placeholder="101" required>
+                        </label>
+                        <label>
+                            <span>Amount</span>
+                            <input type="number" name="amount" placeholder="2500" min="0" step="0.01" required>
+                        </label>
+                        <button type="submit" class="button button--primary">Submit Transaction</button>
+                    </form>
+
+                    <div class="result-card" id="transactionResult">
+                        <p class="result-card__placeholder">No transaction submitted yet.</p>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-heading__eyebrow">Transaction Service</p>
+                            <h2>Find Transaction</h2>
+                        </div>
+                    </div>
+
+                    <form id="lookupForm" class="form-grid form-grid--inline">
+                        <label>
+                            <span>Transaction ID</span>
+                            <input type="number" name="transactionId" placeholder="1" min="1" required>
+                        </label>
+                        <button type="submit" class="button button--secondary">Fetch Transaction</button>
+                    </form>
+
+                    <div class="result-card" id="lookupResult">
+                        <p class="result-card__placeholder">Lookup results will appear here.</p>
+                    </div>
+                </article>
+            </section>
+
+            <section class="grid-two">
+                <article class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-heading__eyebrow">Fraud Service</p>
+                            <h2>Evaluate Risk</h2>
+                        </div>
+                    </div>
+
+                    <form id="fraudForm" class="form-grid">
+                        <label>
+                            <span>User ID</span>
+                            <input type="number" name="userId" placeholder="101" required>
+                        </label>
+                        <label>
+                            <span>Amount</span>
+                            <input type="number" name="amount" placeholder="3000" min="0" step="0.01" required>
+                        </label>
+                        <label>
+                            <span>User Average Amount</span>
+                            <input type="number" name="userAverageAmount" placeholder="1200" min="0" step="0.01" required>
+                        </label>
+                        <label>
+                            <span>Transactions Last Minute</span>
+                            <input type="number" name="transactionsLastMinute" placeholder="3" min="0" required>
+                        </label>
+                        <label>
+                            <span>Active Hours</span>
+                            <input type="text" name="userActiveHours" placeholder="8,9,10,18,19" required>
+                        </label>
+                        <label>
+                            <span>Recent Failures</span>
+                            <input type="number" name="recentFailures" placeholder="1" min="0" required>
+                        </label>
+                        <label>
+                            <span>New User</span>
+                            <select name="newUser">
+                                <option value="false">No</option>
+                                <option value="true">Yes</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Max Allowed</span>
+                            <input type="number" name="maxAllowed" placeholder="10000" min="0" step="0.01" required>
+                        </label>
+                        <label>
+                            <span>Transaction Hour</span>
+                            <input type="number" name="transactionHour" placeholder="22" min="0" max="23" required>
+                        </label>
+                        <button type="submit" class="button button--primary">Run Fraud Evaluation</button>
+                    </form>
+
+                    <div class="result-card" id="fraudResult">
+                        <p class="result-card__placeholder">Fraud analysis output will appear here.</p>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-heading__eyebrow">Alert Service</p>
+                            <h2>Create Alert</h2>
+                        </div>
+                    </div>
+
+                    <form id="alertForm" class="form-grid">
+                        <label>
+                            <span>Transaction ID</span>
+                            <input type="number" name="transactionId" placeholder="1" min="1" required>
+                        </label>
+                        <label>
+                            <span>User ID</span>
+                            <input type="number" name="userId" placeholder="101" min="1" required>
+                        </label>
+                        <label>
+                            <span>Alert Type</span>
+                            <select name="type">
+                                <option value="EMAIL">EMAIL</option>
+                                <option value="SMS">SMS</option>
+                            </select>
+                        </label>
+                        <label class="form-grid__full">
+                            <span>Message</span>
+                            <textarea name="message" rows="4" placeholder="Potentially suspicious transaction detected." required></textarea>
+                        </label>
+                        <button type="submit" class="button button--secondary">Send Alert</button>
+                    </form>
+
+                    <div class="result-card" id="alertResult">
+                        <p class="result-card__placeholder">Alert delivery feedback will appear here.</p>
+                    </div>
+                </article>
+            </section>
+
+            <section class="panel panel--config">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-heading__eyebrow">Runtime Settings</p>
+                        <h2>Service Endpoints</h2>
+                    </div>
+                    <p class="section-heading__meta">Update these if your services run on different hosts or ports.</p>
+                </div>
+
+                <form id="configForm" class="form-grid form-grid--config">
+                    <label>
+                        <span>Transaction Service URL</span>
+                        <input type="url" name="transactionBase" value="http://localhost:8081">
+                    </label>
+                    <label>
+                        <span>Fraud Service URL</span>
+                        <input type="url" name="fraudBase" value="http://localhost:8082">
+                    </label>
+                    <label>
+                        <span>Alert Service URL</span>
+                        <input type="url" name="alertBase" value="http://localhost:8083">
+                    </label>
+                    <label>
+                        <span>Analytics Service URL</span>
+                        <input type="url" name="analyticsBase" value="http://localhost:8084">
+                    </label>
+                    <button type="submit" class="button button--ghost">Save Endpoints</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <template id="kvTemplate">
+        <div class="kv-row">
+            <span class="kv-row__key"></span>
+            <span class="kv-row__value"></span>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
